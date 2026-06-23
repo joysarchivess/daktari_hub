@@ -1,0 +1,147 @@
+/* Payment System Styles */
+.payment-container {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 1.5rem;
+  padding: 2rem;
+  box-shadow: 0 10px 30px rgba(37, 99, 235, 0.08);
+  margin-top: 2rem;
+}
+
+.payment-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1e3a8a;
+  margin-bottom: 1.5rem;
+}
+
+.payment-methods-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.payment-method-card {
+  padding: 1.5rem;
+  border: 2px solid #cbd5e1;
+  border-radius: 1rem;
+  cursor: pointer;
+  background: #ffffff;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  text-align: center;
+}
+
+.payment-method-card:hover {
+  border-color: #2563eb;
+  box-shadow: 0 10px 25px rgba(37, 99, 235, 0.15);
+  transform: translateY(-2px);
+}
+
+.payment-method-card.selected {
+  border-color: #2563eb;
+  background: #f0f9ff;
+  box-shadow: 0 10px 25px rgba(37, 99, 235, 0.15);
+}
+
+.payment-method-card svg {
+  font-size: 2rem;
+  color: #2563eb;
+  margin-bottom: 0.75rem;
+}
+
+.payment-method-card h4 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #1e3a8a;
+  margin-bottom: 0.5rem;
+}
+
+.payment-method-card p {
+  font-size: 0.85rem;
+  color: #64748b;
+  margin: 0;
+}
+
+.fee-summary {
+  background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+  padding: 1.5rem;
+  border-radius: 1rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid #93c5fd;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.payment-form {
+  background: #f8fafc;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.payment-form h5 {
+  color: #1e3a8a;
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+.payment-form input,
+.payment-form select {
+  width: 100%;
+  padding: 0.75rem;
+  margin-bottom: 1rem;
+  border: 2px solid #cbd5e1;
+  border-radius: 0.75rem;
+  background: #ffffff;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.payment-form input:focus,
+.payment-form select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+  outline: none;
+}
+
+.payment-receipt {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  background: #f0fdf4;
+  border: 2px solid #86efac;
+  border-radius: 1rem;
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.payment-receipt svg {
+  font-size: 2.5rem;
+  color: #22c55e;
+  margin-bottom: 0.75rem;
+}
+
+.payment-receipt h4 {
+  color: #166534;
+  margin: 0.5rem 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.payment-receipt p {
+  font-size: 0.9rem;
+  color: #166534;
+  line-height: 1.8;
+  margin-bottom: 0.5rem;
+}
