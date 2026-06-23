@@ -1,7 +1,11 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { FaUserMd, FaLock, FaShieldAlt } from 'react-icons/fa';
+<<<<<<< HEAD
 import { createDoctorSession } from './DoctorAuth';
+=======
+import { createDoctorSession } from './Doctorschedule';
+>>>>>>> cc6c7abe63085a2d61174059ba72057b15b515ac
 
 function DoctorLogin() {
   const [email, setEmail] = useState('');

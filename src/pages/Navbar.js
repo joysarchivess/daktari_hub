@@ -27,7 +27,15 @@ const Navbar = () => {
               ALL DOCTORS
             </NavLink>
           </li>
+<<<<<<< HEAD
          
+=======
+          <li>
+            <NavLink to='/payment' className={({ isActive }) => (isActive ? 'active' : '')}>
+              PAY
+            </NavLink>
+          </li>
+>>>>>>> cc6c7abe63085a2d61174059ba72057b15b515ac
           <li>
             <NavLink to='/contact' className={({ isActive }) => (isActive ? 'active' : '')}>
               CONTACT

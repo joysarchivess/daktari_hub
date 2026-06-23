@@ -4,6 +4,10 @@ const mongoose = require('mongoose');
 const cors = require('cors');
 
 const appointmentsRouter = require('./routes/appointments');
+<<<<<<< HEAD
+=======
+const paymentsRouter = require('./routes/payments');
+>>>>>>> cc6c7abe63085a2d61174059ba72057b15b515ac
 
 const app = express();
 
@@ -21,6 +25,10 @@ mongoose
   });
 
 app.use('/api/appointments', appointmentsRouter);
+<<<<<<< HEAD
+=======
+app.use('/api/payments', paymentsRouter);
+>>>>>>> cc6c7abe63085a2d61174059ba72057b15b515ac
 
 app.get('/', (req, res) => res.json({ ok: true, message: 'Daktari Hub API' }));
 
