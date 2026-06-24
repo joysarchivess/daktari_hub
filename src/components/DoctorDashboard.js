@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { getDoctorAuth, clearDoctorSession, renewDoctorSession } from './DoctorAuth';
+import { getDoctorAuth, clearDoctorSession, renewDoctorSession } from './doctorAuth';
 import { Pie } from 'react-chartjs-2';
 import {
   Chart as ChartJS,

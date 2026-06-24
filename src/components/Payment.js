@@ -1,7 +1,3 @@
-<<<<<<< HEAD
-import React, { useState } from 'react';
-import axios from 'axios';
-import { FaCreditCard, FaMobileAlt, FaMoneyBillWave, FaCheckCircle } from 'react-icons/fa';
 
 const Payment = ({ fee, onPaymentMethodSelect, appointmentData }) => {
   const [selectedMethod, setSelectedMethod] = useState('');

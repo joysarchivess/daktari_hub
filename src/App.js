@@ -36,7 +36,6 @@ import Signup from './components/SignUp';
 import MyAppointment from './components/MyAppointment';
 import DoctorLogin  from './components/DoctorLogin';
 import Appointment from './components/Appointment';
-import DoctorAuth from './components/DoctorAuth';
 import DoctorAppointments from './components/DoctorAppointments';
 import DoctorDashboard from './components/DoctorDashboard';
 import DoctorProtectedRoute from './components/DoctorProtectedRoute';
@@ -61,8 +60,6 @@ function App() {
           <Route path='/' element={<Home />} />
           <Route path='/doctor' element={<Doctor />} />
           <Route path='/message' element={<Message />} />
-
-          <Route path='/DoctorAuth' element={<DoctorAuth />} />
           <Route path='/about' element={<About />} />
           <Route path='/contact' element={<Contact />} />
           <Route path='/login' element={<Login />} />
