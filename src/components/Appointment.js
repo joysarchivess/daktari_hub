@@ -82,7 +82,7 @@ const Appointment = () => {
           </div>
         </div>
         <div className='col-lg-6'>
-          <img src='/images/doc 3.jpg' alt='Medical team' className='img-fluid rounded-4 shadow-sm' />
+          <img src='/images/doc3.jpg' alt='Medical team' className='img-fluid rounded-4 shadow-sm' />
         </div>
       </div>
 
