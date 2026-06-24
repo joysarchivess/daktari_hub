@@ -1,15 +1,15 @@
 {
   "files": {
-    "main.css": "./static/css/main.06d72ca5.css",
-    "main.js": "./static/js/main.d39cc0b8.js",
-    "static/js/453.a9ccdb89.chunk.js": "./static/js/453.a9ccdb89.chunk.js",
-    "index.html": "./index.html",
-    "main.06d72ca5.css.map": "./static/css/main.06d72ca5.css.map",
-    "main.d39cc0b8.js.map": "./static/js/main.d39cc0b8.js.map",
-    "453.a9ccdb89.chunk.js.map": "./static/js/453.a9ccdb89.chunk.js.map"
+    "main.css": "/daktari_hub/static/css/main.06d72ca5.css",
+    "main.js": "/daktari_hub/static/js/main.03f380d6.js",
+    "static/js/453.a9ccdb89.chunk.js": "/daktari_hub/static/js/453.a9ccdb89.chunk.js",
+    "index.html": "/daktari_hub/index.html",
+    "main.06d72ca5.css.map": "/daktari_hub/static/css/main.06d72ca5.css.map",
+    "main.03f380d6.js.map": "/daktari_hub/static/js/main.03f380d6.js.map",
+    "453.a9ccdb89.chunk.js.map": "/daktari_hub/static/js/453.a9ccdb89.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.06d72ca5.css",
-    "static/js/main.d39cc0b8.js"
+    "static/js/main.03f380d6.js"
   ]
 }
