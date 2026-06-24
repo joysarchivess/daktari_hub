@@ -36,19 +36,12 @@ import Signup from './components/SignUp';
 import MyAppointment from './components/MyAppointment';
 import DoctorLogin  from './components/DoctorLogin';
 import Appointment from './components/Appointment';
-<<<<<<< HEAD
-import DoctorAuth from './components/DoctorAuth'
-=======
->>>>>>> cc6c7abe63085a2d61174059ba72057b15b515ac
+import DoctorAuth from './components/DoctorAuth';
 import DoctorAppointments from './components/DoctorAppointments';
 import DoctorDashboard from './components/DoctorDashboard';
 import DoctorProtectedRoute from './components/DoctorProtectedRoute';
 import  Navbar  from './pages/Navbar';
 import Message from './components/Message';
-<<<<<<< HEAD
-=======
-import Payment from './components/Payment';
->>>>>>> cc6c7abe63085a2d61174059ba72057b15b515ac
 import { FaUserMd } from 'react-icons/fa';
 // import Signin from './ components/Signin';
 // import Addproducts from './ components/Addproducts';
@@ -68,21 +61,13 @@ function App() {
           <Route path='/' element={<Home />} />
           <Route path='/doctor' element={<Doctor />} />
           <Route path='/message' element={<Message />} />
-<<<<<<< HEAD
 
-          <Route path='/doctorAuth' element={<doctorAuth />} />
-=======
-    
->>>>>>> cc6c7abe63085a2d61174059ba72057b15b515ac
+          <Route path='/DoctorAuth' element={<DoctorAuth />} />
           <Route path='/about' element={<About />} />
           <Route path='/contact' element={<Contact />} />
           <Route path='/login' element={<Login />} />
           <Route path='/signup' element={<Signup />} />
           <Route path='/myappointment' element={<MyAppointment />} />
-<<<<<<< HEAD
-=======
-          <Route path='/payment' element={<Payment />} />
->>>>>>> cc6c7abe63085a2d61174059ba72057b15b515ac
           <Route path='/doctor-login' element={<DoctorLogin />} />
           <Route path='/doctor-dashboard' element={<DoctorProtectedRoute><DoctorDashboard/></DoctorProtectedRoute>} />
           <Route path='/appointment' element={<Appointment />} />
