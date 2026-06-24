@@ -1,6 +1,7 @@
 const express = require('express');
 const axios = require('axios');
 const router = express.Router();
+const appointmentStore = require('../utils/appointmentStore');
 
 // Environment variables required:
 // MPESA_CONSUMER_KEY, MPESA_CONSUMER_SECRET, MPESA_SHORTCODE, MPESA_PASSKEY, MPESA_CALLBACK_URL, MPESA_ENV
@@ -78,11 +79,78 @@ router.post('/mpesa/initiate', async (req, res) => {
 });
 
 // Endpoint to receive M-Pesa payment notifications (Daraja callback)
-router.post('/mpesa/callback', express.json(), (req, res) => {
-  // Safaricom will POST payment result here. Persist as needed.
-  console.log('MPESA Callback received:', JSON.stringify(req.body).slice(0, 2000));
-  // In production, verify and persist callback data to DB, notify user, update appointment.
-  res.json({ ResultCode: 0, ResultDesc: 'Accepted' });
+router.post('/mpesa/callback', express.json(), async (req, res) => {
+  try {
+    const body = req.body || {};
+    console.log('MPESA Callback received:', JSON.stringify(body).slice(0, 2000));
+
+    // Daraja sends Body.stkCallback structure for STK push
+    const stk = body.Body?.stkCallback || body.stkCallback || body;
+    const resultCode = stk?.ResultCode ?? stk?.resultCode ?? null;
+    const merchantRequestId = stk?.MerchantRequestID || stk?.merchantRequestID || stk?.MerchantRequestID || stk?.MerchantRequestId;
+    const checkoutRequestId = stk?.CheckoutRequestID || stk?.checkoutRequestID || stk?.CheckoutRequestId;
+
+    let amount = null;
+    let mpesaReceipt = null;
+    let phone = null;
+    let accountRef = null;
+
+    const items = stk?.CallbackMetadata?.Item || stk?.callbackMetadata?.Item || [];
+    if (Array.isArray(items)) {
+      items.forEach((it) => {
+        const name = it?.Name || it?.name;
+        const val = it?.Value || it?.value;
+        if (!name) return;
+        if (name.toLowerCase() === 'amount') amount = val;
+        if (name.toLowerCase().includes('mpesareceiptnumber') || name.toLowerCase().includes('mpesareceipt')) mpesaReceipt = val;
+        if (name.toLowerCase() === 'phonenumber') phone = val;
+        if (name.toLowerCase() === 'accountreference') accountRef = val;
+      });
+    }
+
+    accountRef = accountRef || stk?.AccountReference || body?.AccountReference || null;
+
+    // Try to extract appointment id from AccountReference
+    let appointmentId = null;
+    if (accountRef && String(accountRef).startsWith('Appointment-')) {
+      appointmentId = String(accountRef).split('Appointment-')[1];
+    } else {
+      // fallback: search for Appointment- in full payload
+      const flat = JSON.stringify(body);
+      const m = flat.match(/Appointment-([A-Za-z0-9-_:.]+)/);
+      if (m) appointmentId = m[1];
+    }
+
+    if (appointmentId) {
+      const update = {
+        status: resultCode === 0 ? 'Paid' : `Payment Failed (${resultCode})`,
+        payment: {
+          mpesaReceipt,
+          amount,
+          phone,
+          merchantRequestId,
+          checkoutRequestId,
+          resultCode,
+          raw: body,
+        }
+      };
+
+      const updated = await appointmentStore.updateAppointmentById(appointmentId, update);
+      if (updated) {
+        console.log('Updated appointment payment status:', updated._id || updated.id);
+      } else {
+        console.warn('Appointment not found for payment callback id:', appointmentId);
+      }
+    } else {
+      console.warn('No appointment reference found in MPESA callback');
+    }
+
+    // Acknowledge Daraja
+    return res.json({ ResultCode: 0, ResultDesc: 'Accepted' });
+  } catch (err) {
+    console.error('Error handling MPESA callback', err);
+    return res.status(500).json({ ResultCode: 1, ResultDesc: 'Server error' });
+  }
 });
 
 module.exports = router;

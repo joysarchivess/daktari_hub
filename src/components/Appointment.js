@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import Payment from './Payment';
 
 const doctorProfiles = [
   { id: 'dr-sarah', name: 'Dr. Sarah Mwangi', specialty: 'Cardiology', experience: '12 years', availability: 'Mon - Fri' },
@@ -24,6 +25,8 @@ const Appointment = () => {
   const [form, setForm] = useState(initialForm);
   const [success, setSuccess] = useState('');
   const [error, setError] = useState('');
+  const [createdAppointment, setCreatedAppointment] = useState(null);
+  const [showPayment, setShowPayment] = useState(false);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -53,7 +56,7 @@ const Appointment = () => {
     const storedAppointments = JSON.parse(localStorage.getItem('appointments') || '[]');
     storedAppointments.push(newAppointment);
     localStorage.setItem('appointments', JSON.stringify(storedAppointments));
-
+    setCreatedAppointment(newAppointment);
     setSuccess('Appointment booked successfully. Your doctor and the Daktari Hub team have been notified.');
     setError('');
     setForm(initialForm);
@@ -82,7 +85,7 @@ const Appointment = () => {
           </div>
         </div>
         <div className='col-lg-6'>
-          <img src='/images/doc3.jpg' alt='Medical team' className='img-fluid rounded-4 shadow-sm' />
+          <img src={`${process.env.PUBLIC_URL}/images/doc3.jpg`} alt='Medical team' className='img-fluid rounded-4 shadow-sm' />
         </div>
       </div>
 
@@ -178,6 +181,14 @@ const Appointment = () => {
 
                 <button type='submit' className='btn btn-primary btn-lg w-100 mt-4'>Confirm booking</button>
               </form>
+              {createdAppointment && (
+                <div className='mt-4'>
+                  <p className='mb-2'>You can pay for this appointment now to confirm your slot.</p>
+                  <button className='btn btn-success w-100' onClick={() => setShowPayment((s) => !s)}>
+                    {showPayment ? 'Hide Payment' : 'Pay now'}
+                  </button>
+                </div>
+              )}
             </div>
           </div>
 
@@ -212,6 +223,20 @@ const Appointment = () => {
               </div>
             </div>
           </div>
+          {showPayment && createdAppointment && (
+            <div className='col-12 mt-4'>
+              <Payment appointmentId={createdAppointment.id} fee={createdAppointment.fee} onSuccess={(data) => {
+                // Optionally update appointment status locally
+                const stored = JSON.parse(localStorage.getItem('appointments') || '[]');
+                const idx = stored.findIndex((a) => a.id === createdAppointment.id);
+                if (idx > -1) {
+                  stored[idx].status = 'Payment Pending';
+                  localStorage.setItem('appointments', JSON.stringify(stored));
+                }
+                setShowPayment(false);
+              }} />
+            </div>
+          )}
         </div>
       </div>
     </div>

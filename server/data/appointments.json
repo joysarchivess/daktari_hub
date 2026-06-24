@@ -1,0 +1,68 @@
+[
+  {
+    "name": "Test User",
+    "email": "test@example.com",
+    "phone": "+254712345678",
+    "age": 30,
+    "reason": "Test consultation",
+    "department": "General",
+    "doctor": "dr-sarah",
+    "doctorName": "Dr. Sarah Mwangi",
+    "specialty": "Cardiology",
+    "date": "2024-07-01",
+    "time": "10:00",
+    "fee": 150,
+    "status": "Paid",
+    "bookedAt": "2026-06-24T06:53:18.284Z",
+    "updatedAt": "2026-06-24T06:54:21.583Z",
+    "notifiedDoctors": [],
+    "id": "A-1782283998291",
+    "_id": "local-1782283998291",
+    "payment": {
+      "mpesaReceipt": "ABC123XYZ",
+      "amount": 150,
+      "phone": 254712345678,
+      "merchantRequestId": "12345",
+      "checkoutRequestId": "67890",
+      "resultCode": 0,
+      "raw": {
+        "Body": {
+          "stkCallback": {
+            "MerchantRequestID": "12345",
+            "CheckoutRequestID": "67890",
+            "ResultCode": 0,
+            "ResultDesc": "The service request is processed successfully.",
+            "CallbackMetadata": {
+              "Item": [
+                {
+                  "Name": "Amount",
+                  "Value": 150
+                },
+                {
+                  "Name": "MpesaReceiptNumber",
+                  "Value": "ABC123XYZ"
+                },
+                {
+                  "Name": "Balance",
+                  "Value": 0
+                },
+                {
+                  "Name": "TransactionDate",
+                  "Value": 20240624123456
+                },
+                {
+                  "Name": "PhoneNumber",
+                  "Value": 254712345678
+                },
+                {
+                  "Name": "AccountReference",
+                  "Value": "Appointment-A-1782283998291"
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+]

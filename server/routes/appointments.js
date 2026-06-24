@@ -1,12 +1,12 @@
 const express = require('express');
 const router = express.Router();
-const Appointment = require('../models/Appointment');
+const appointmentStore = require('../utils/appointmentStore');
 
 // Create appointment
 router.post('/', async (req, res) => {
   try {
     const payload = req.body;
-    const appointment = new Appointment({
+    const saved = await appointmentStore.createAppointment({
       name: payload.name,
       email: payload.email,
       phone: payload.phone,
@@ -20,51 +20,50 @@ router.post('/', async (req, res) => {
       time: payload.time,
       fee: payload.fee,
       status: payload.status || 'Booked',
-      bookedAt: payload.bookedAt || Date.now(),
-      updatedAt: Date.now(),
-      notifiedDoctors: payload.notifiedDoctors || []
+      bookedAt: payload.bookedAt || new Date(),
+      updatedAt: new Date(),
+      notifiedDoctors: payload.notifiedDoctors || [],
+      id: payload.id,
     });
-
-    const saved = await appointment.save();
     res.status(201).json(saved);
   } catch (err) {
-    console.error(err);
-    res.status(500).json({ error: 'Failed to create appointment' });
+    console.error('Appointment creation failed:', err.message);
+    res.status(500).json({ error: 'Failed to create appointment', details: err.message });
   }
 });
 
 // List appointments
 router.get('/', async (req, res) => {
   try {
-    const list = await Appointment.find().sort({ createdAt: -1 });
+    const list = await appointmentStore.listAppointments();
     res.json(list);
   } catch (err) {
-    console.error(err);
-    res.status(500).json({ error: 'Failed to fetch appointments' });
+    console.error('Failed to fetch appointments:', err.message);
+    res.status(500).json({ error: 'Failed to fetch appointments', details: err.message });
   }
 });
 
 // Get single appointment
 router.get('/:id', async (req, res) => {
   try {
-    const appt = await Appointment.findById(req.params.id);
+    const appt = await appointmentStore.getAppointmentById(req.params.id);
     if (!appt) return res.status(404).json({ error: 'Not found' });
     res.json(appt);
   } catch (err) {
-    console.error(err);
-    res.status(500).json({ error: 'Failed to fetch appointment' });
+    console.error('Failed to fetch appointment:', err.message);
+    res.status(500).json({ error: 'Failed to fetch appointment', details: err.message });
   }
 });
 
 // Delete appointment
 router.delete('/:id', async (req, res) => {
   try {
-    const removed = await Appointment.findByIdAndDelete(req.params.id);
+    const removed = await appointmentStore.deleteAppointmentById(req.params.id);
     if (!removed) return res.status(404).json({ error: 'Not found' });
     res.json({ ok: true });
   } catch (err) {
-    console.error(err);
-    res.status(500).json({ error: 'Failed to delete appointment' });
+    console.error('Failed to delete appointment:', err.message);
+    res.status(500).json({ error: 'Failed to delete appointment', details: err.message });
   }
 });
 

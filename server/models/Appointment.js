@@ -15,6 +15,15 @@ const AppointmentSchema = new mongoose.Schema(
     time: { type: String },
     fee: { type: Number },
     status: { type: String, default: 'Booked' },
+    payment: {
+      mpesaReceipt: { type: String },
+      amount: { type: Number },
+      phone: { type: String },
+      merchantRequestId: { type: String },
+      checkoutRequestId: { type: String },
+      resultCode: { type: Number },
+      raw: { type: Object },
+    },
     bookedAt: { type: Date, default: Date.now },
     updatedAt: { type: Date, default: Date.now },
     notifiedDoctors: { type: [String], default: [] }

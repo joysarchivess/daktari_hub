@@ -63,7 +63,7 @@ const Appointment = () => {
         <div className="row gx-4 align-items-center">
           <div className="col-12 col-md-6 mb-4 mb-md-0">
             <img
-              src="/images/doc5.jpg"
+              src={`${process.env.PUBLIC_URL}/images/doc5.jpg`}
               alt="Daktari"
               className="img-fluid rounded hero-image width-100%"
             />
